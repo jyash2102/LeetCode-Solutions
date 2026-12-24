@@ -27,6 +27,23 @@ public:
         }
         return *min_element(dp[0].begin(), dp[0].end());
     }
+    int space(vector<vector<int>>& matrix){
+        int n = matrix.size();
+        int m = matrix[0].size();
+        vector<int> prev(matrix[n-1].begin(),matrix[n-1].end());
+        for(int i=n-2;i>=0;i--){
+            vector<int> curr;
+            for(int j=0;j<m;j++){
+                int left=INT_MAX,right=INT_MAX,down=INT_MAX;
+                if(j-1>=0) left=matrix[i][j]+prev[j-1];
+                down=matrix[i][j]+prev[j];
+                if(j+1<m) right=matrix[i][j]+prev[j+1];
+                curr.push_back(min({left,down,right}));
+            }
+            prev=curr;
+        }
+        return *min_element(prev.begin(), prev.end());
+    }
     int minFallingPathSum(vector<vector<int>>& matrix) {
         int n = matrix.size();
         int m = matrix[0].size();
@@ -35,6 +52,6 @@ public:
         // for(int i=0;i<n;i++){
         //     ans=min(ans,recur(0,i,matrix));
         // }
-        return tab(matrix);
+        return space(matrix);
     }
 };
