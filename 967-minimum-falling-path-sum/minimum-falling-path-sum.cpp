@@ -1,0 +1,40 @@
+class Solution {
+public:
+    vector<vector<int>> dp;
+    int recur(int row,int col,vector<vector<int>>& matrix){
+        int n = matrix.size();
+        int m = matrix[0].size();
+        if(col<0 || col>=m) return 1e9;
+        if(row>=n) return 0;
+        if(dp[row][col]!=INT_MAX) return dp[row][col];
+        int left=matrix[row][col]+recur(row+1,col-1,matrix);
+        int down=matrix[row][col]+recur(row+1,col,matrix);
+        int right=matrix[row][col]+recur(row+1,col+1,matrix);
+        return dp[row][col]=min({left,down,right});
+    }
+    // int tab(vector<vector<int>>& matrix){
+    //     int n = matrix.size();
+    //     int m = matrix[0].size();
+    //     for(int i=0;i<m;i++) dp[n][i]=0;
+    //     for(int i=n-1;i>=0;i--){
+    //         for(int j=0;j<m;j++){
+    //             int left=matrix[i][j]+recur(row+1,col-1,matrix);
+    //             int down=matrix[row][col]+recur(row+1,col,matrix);
+    //             int right=matrix[row][col]+recur(row+1,col+1,matrix);
+    //             dp[i][j]=min({left,down,right});
+    //         }
+    //     }
+
+
+    // }
+    int minFallingPathSum(vector<vector<int>>& matrix) {
+        int n = matrix.size();
+        int m = matrix[0].size();
+        dp.assign(n+1,vector<int>(m+1,INT_MAX));
+        int ans=INT_MAX;
+        for(int i=0;i<n;i++){
+            ans=min(ans,recur(0,i,matrix));
+        }
+        return ans;
+    }
+};
