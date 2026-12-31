@@ -2,22 +2,15 @@ class Solution {
 public:
     int maximumSum(vector<int>& arr) {
         int n = arr.size();
-        vector<int> dp0(n,0);
-        vector<int> dp1(n,0);
-        dp0[0]=arr[0];
-        dp1[0]=-1e9;
-        int ans=max(dp0[0],dp1[0]);
+        int prev0=arr[0];
+        int prev1=-1e9;
+        int ans=max(prev0,prev1);
         for(int i=1;i<n;i++){
-            dp0[i]=max(arr[i],arr[i]+dp0[i-1]);
-            dp1[i]=max(dp0[i-1],arr[i]+dp1[i-1]);
-            ans=max({ans,dp0[i],dp1[i]});
-        }
-        for(int i=0;i<n;i++){
-            cout<<dp0[i]<<" ";
-        }
-        cout<<endl;
-        for(int i=0;i<n;i++){
-            cout<<dp1[i]<<" ";
+            int curr0=max(arr[i],arr[i]+prev0);
+            int curr1=max(prev0,arr[i]+prev1);
+            ans=max({ans,curr0,curr1});
+            prev0=curr0;
+            prev1=curr1;
         }
         return ans;
     }
